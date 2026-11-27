@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const base = import.meta.env.BASE_URL;
-const faq: Array<[string, string[]]> = [
+const faq: Array<[string, (string | { before: string; emphasis: string; after: string })[]]> = [
   ['Quais são os horários para mudanças?', ['Segundas, quartas e sextas: 08h às 12h.', 'Mudanças não são permitidas aos sábados, domingos e feriados.', 'As mudanças devem ser realizadas somente pelo portão da garagem, com acompanhamento do síndico ou da zeladoria.', 'As mudanças devem ser agendadas com a administradora ou o síndico, com pelo menos 48 horas de antecedência.']],
   ['Quais são os horários para reformas?', ['De segunda a sexta: 08h às 17h.', 'Sábados: 08h às 12h.', 'Reformas não são permitidas aos domingos e feriados.']],
   ['Qual é o horário permitido para ruídos?', ['De segunda a sexta: 07h às 22h.', 'Sábados: 08h às 12h.', 'Ruídos não são permitidos aos domingos e feriados.', 'Ruídos contínuos podem caracterizar perturbação do sossego alheio.']],
@@ -10,6 +10,7 @@ const faq: Array<[string, string[]]> = [
   ['Quais provedores de internet estão disponíveis?', ['LastNet, GVT, SKY, Italnet, MhNet, NetFar, ViaSul, Entelvias e AdylNet.']],
   ['Posso instalar outro provedor?', ['Não é permitida a instalação de novas operadoras ou provedores, conforme estabelecido em assembleia ordinária de 31/01/2024.']],
   ['Qual é o valor de uma TAG ou controle adicional?', ['TAG: R$ 14,00 por unidade.', 'Controle: R$ 46,00 por unidade.']],
+  ['Posso fazer cópias de tags ou controles remotos em outros locais?', ['Não. Conforme deliberado e aprovado em Assembleia Geral realizada em 24/11/2026, somente o condomínio está autorizado a realizar o cadastramento e o fornecimento de tags e controles remotos de acesso.', 'O sistema de controle de acesso possui tecnologia anticlonagem, capaz de detectar dispositivos clonados e emitir alertas com a identificação correspondente.', { before: 'A clonagem não autorizada de tags ou controles remotos está sujeita à ', emphasis: 'aplicação imediata de multa equivalente a uma taxa condominial, independentemente de advertência prévia, sendo o valor dobrado em caso de reincidência', after: ', conforme estabelecido em assembleia.' }]],
   ['Como abrir a porta pelo interfone?', ['Quando o interfone tocar, digite * e 2, em sequência.', 'Abra a porta somente para pessoas conhecidas.']],
   ['É permitido alugar por aplicativos?', ['O aluguel por aplicativos, como Airbnb e similares, e os aluguéis sazonais ou por temporada não são permitidos, conforme definido em assembleia ordinária de 04/12/2024.']],
   ['Como funciona a segurança do condomínio?', ['O edifício conta com um sistema de vigilância por câmeras em todos os andares e controle de acesso tanto na entrada de pedestres quanto nas garagens.']],
@@ -68,7 +69,7 @@ const contacts = [
 
     <section class="section faq-section" aria-labelledby="faq-heading">
       <div class="section-heading"><p class="eyebrow">03 / DÚVIDAS FREQUENTES</p><h2 id="faq-heading">Informações para<br /><em>o seu dia a dia.</em></h2></div>
-      <div class="faq-list">{faq.map(([question, answers], index) => <details><summary><span>{String(index + 1).padStart(2, '0')}</span>{question}<i aria-hidden="true">+</i></summary><ul>{answers.map((answer) => <li>{answer}</li>)}</ul></details>)}</div>
+      <div class="faq-list">{faq.map(([question, answers], index) => <details><summary><span>{String(index + 1).padStart(2, '0')}</span>{question}<i aria-hidden="true">+</i></summary><ul>{answers.map((answer) => <li><span>{typeof answer === 'string' ? answer : <>{answer.before}<strong>{answer.emphasis}</strong>{answer.after}</>}</span></li>)}</ul></details>)}</div>
     </section>
 
   </main>
